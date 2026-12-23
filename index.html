@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Ulang Tahun Istimewa Untukmu</title>
+  <meta name="description" content="Surat ucapan ulang tahun interaktif bernuansa orange hangat dengan kenangan, amplop kejutan, kue lilin, dan lampion harapan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <div class="dot-pattern"></div>
+    <canvas id="ambient-canvas"></canvas>
+  </div>
+
+  <!-- Sky Lanterns Layer -->
+  <div id="lantern-layer" class="lantern-layer" aria-hidden="true"></div>
+
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Quick Controls -->
+  <nav class="floating-controls" aria-label="Kontrol surat">
+    <button id="btn-candlelight" class="icon-btn" type="button" title="Ubah suasana siang hangat atau malam lilin" aria-label="Aktifkan mode malam lilin" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <span class="btn-label">Lilin</span>
+    </button>
+
+    <button id="btn-music" class="icon-btn" type="button" title="Putar atau hentikan musik kotak lagu" aria-label="Putar musik ulang tahun" aria-pressed="false">
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+        <line x1="3" y1="3" x2="21" y2="21"></line>
+      </svg>
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="btn-label">Musik</span>
+    </button>
+
+    <button id="btn-customize" class="icon-btn" type="button" title="Sesuaikan isi surat (khusus pembuat)" aria-label="Sesuaikan isi surat" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+      <span class="btn-label">Sesuaikan</span>
+    </button>
+  </nav>
+
+  <!-- Sticky Chapter Navigation (shown after envelope opens) -->
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Navigasi bagian surat" hidden>
+    <a href="#section-letter">Surat</a>
+    <a href="#section-memories">Kenangan</a>
+    <a href="#section-open-when">Amplop Kecil</a>
+    <a href="#section-vouchers">Kupon</a>
+    <a href="#section-cake">Kue</a>
+    <a href="#section-lantern">Lampion</a>
+  </nav>
+
+  <main class="page-wrapper">
+    <!-- STAGE 1: ENVELOPE INTRO -->
+    <section id="envelope-stage" class="envelope-stage" aria-label="Amplop surat ulang tahun">
+      <div class="intro-header">
+        <p class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6L12 2z"/></svg>
+          Edisi Kenangan Istimewa
+        </p>
+        <h1 class="hero-title">Selamat Ulang Tahun</h1>
+        <p class="hero-subtitle" id="envelope-recipient-preview">Untuk Kamu yang Istimewa</p>
+        <p class="hero-date-chip" id="envelope-date-preview">23 Desember 2026</p>
+      </div>
+
+      <div class="envelope-scene">
+        <div class="envelope-glow" aria-hidden="true"></div>
+        <button id="envelope-btn" class="envelope" type="button" aria-label="Buka amplop surat ulang tahun">
+          <span class="envelope-back" aria-hidden="true"></span>
+          <span class="envelope-letter-peek" aria-hidden="true">
+            <span class="peek-badge">Surat Rahasia</span>
+            <span class="peek-line peek-title">Selamat Ulang Tahun</span>
+            <span class="peek-line"></span>
+            <span class="peek-line short"></span>
+          </span>
+          <span class="envelope-front" aria-hidden="true"></span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-ring"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="intro-footer">
+        <button class="tap-hint" id="tap-hint" type="button">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Klik segel amplop untuk membuka suratmu
+        </button>
+        <p class="intro-tip">Tip: nyalakan tombol <strong>Musik</strong> di kanan atas untuk suasana lebih hangat.</p>
+      </div>
+    </section>
+
+    <!-- STAGE 2: FULL KEEPSAKE EXPERIENCE -->
+    <div id="letter-stage" class="letter-stage" hidden>
+
+      <!-- HERO RIBBON INSIDE STAGE 2 -->
+      <header class="stage-banner">
+        <span class="banner-eyebrow">Hari yang Dirayakan</span>
+        <h2 class="banner-title">Selamat Bertambah Usia, <span id="banner-recipient">Kamu yang Istimewa</span></h2>
+        <p class="banner-subtitle">Gulir perlahan — ada surat, kenangan, amplop kejutan, kupon spesial, kue lilin, dan lampion harapan menunggumu.</p>
+      </header>
+
+      <!-- 1. MAIN STATIONERY LETTER -->
+      <section id="section-letter" class="reveal-block" aria-label="Surat ulang tahun utama">
+        <article class="letter-card">
+          <div class="paper-border-frame" aria-hidden="true"></div>
+
+          <!-- Corner botanical flourishes -->
+          <svg class="corner-flourish corner-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M8 72C8 36 28 16 72 8" stroke="#EA580C" stroke-width="1.4" stroke-linecap="round" opacity="0.32"/>
+            <path d="M18 46C24 38 30 34 38 34C34 44 28 48 18 46Z" fill="#FB923C" opacity="0.35"/>
+            <path d="M36 26C38 18 44 12 52 10C50 20 44 26 36 26Z" fill="#FDBA74" opacity="0.5"/>
+            <circle cx="22" cy="22" r="4" fill="#F97316" opacity="0.45"/>
+          </svg>
+          <svg class="corner-flourish corner-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M8 72C8 36 28 16 72 8" stroke="#EA580C" stroke-width="1.4" stroke-linecap="round" opacity="0.32"/>
+            <path d="M18 46C24 38 30 34 38 34C34 44 28 48 18 46Z" fill="#FB923C" opacity="0.35"/>
+            <path d="M36 26C38 18 44 12 52 10C50 20 44 26 36 26Z" fill="#FDBA74" opacity="0.5"/>
+            <circle cx="22" cy="22" r="4" fill="#F97316" opacity="0.45"/>
+          </svg>
+
+          <!-- Stamp & Date Header -->
+          <header class="letter-header">
+            <div class="letter-meta">
+              <span class="meta-badge" id="letter-age-badge">Edisi Spesial</span>
+              <time class="letter-date" id="letter-date">23 Desember 2026</time>
+            </div>
+
+            <div class="stamp-cluster" aria-hidden="true">
+              <div class="postmark">
+                <span>TERKIRIM</span>
+                <strong>SPESIAL</strong>
+                <span id="postmark-year">2026</span>
+              </div>
+              <div class="postage-stamp">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="15" fill="#FDBA74" opacity="0.45"/>
+                  <path d="M20 7L22.9 15.1L31.4 15.5L24.7 20.8L27 29.1L20 24.3L13 29.1L15.3 20.8L8.6 15.5L17.1 15.1L20 7Z" fill="#EA580C"/>
+                </svg>
+              </div>
+            </div>
+          </header>
+
+          <!-- Letter Body -->
+          <div class="letter-body">
+            <div class="salutation-row">
+              <h2 class="salutation" id="letter-salutation">Untuk Kamu yang Istimewa,</h2>
+              <button id="btn-typewriter" class="mini-pill-btn" type="button" title="Putar ulang animasi tulisan bertahap">
+                Baca Perlahan
+              </button>
+            </div>
+
+            <div id="letter-paragraphs" class="paragraphs">
+              <!-- Rendered safely via JS -->
+            </div>
+
+            <blockquote class="highlight-quote" id="letter-quote">
+              “Semoga setiap langkahmu di tahun yang baru selalu ditemani cahaya hangat, tawa yang tulus, dan alasan-alasan kecil untuk bersyukur.”
+            </blockquote>
+
+            <div class="letter-signature-row">
+              <div class="love-stamp-area">
+                <button id="btn-send-heart" class="heart-stamp-btn" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span id="heart-stamp-label">Kirim Hangat</span>
+                </button>
+                <span class="heart-counter" id="heart-counter" aria-live="polite">0 tanda hangat</span>
+              </div>
+
+              <div class="letter-signature">
+                <p class="closing-line">Dengan penuh hangat,</p>
+                <p class="sender-name" id="letter-sender">Seseorang yang selalu menyemangatimu</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Letter Actions -->
+          <footer class="letter-actions">
+            <button id="btn-confetti" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5.8 11.3 2 22l10.7-3.79"></path>
+                <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"></path>
+                <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path>
+                <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
+              </svg>
+              Tabur Konfeti
+            </button>
+
+            <button id="btn-close-letter" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Tutup Amplop
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 2. THREE WARM WISHES -->
+      <section class="wishes-section reveal-block" aria-labelledby="wishes-heading">
+        <div class="section-heading">
+          <span class="section-kicker">Doa Terbaik</span>
+          <h3 id="wishes-heading">Tiga Harapan Hangat Untukmu</h3>
+        </div>
+
+        <div class="wishes-grid">
+          <div class="wish-card">
+            <div class="wish-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </div>
+            <h4>Sehat &amp; Tenang</h4>
+            <p id="wish-1">Semoga tubuh selalu bugar, pikiran terasa ringan, dan hatimu punya ruang luas untuk merasa damai setiap hari.</p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+              </svg>
+            </div>
+            <h4>Mimpi yang Dekat</h4>
+            <p id="wish-2">Semoga rencana yang sedang kamu perjuangkan berjalan lancar, dan setiap usaha baikmu berbuah hasil yang membanggakan.</p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+              </svg>
+            </div>
+            <h4>Kebahagiaan Kecil</h4>
+            <p id="wish-3">Semoga kamu selalu dikelilingi orang-orang yang menyayangimu dengan tulus dan momen manis yang tak terduga.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. POLAROID MEMORY GALLERY -->
+      <section id="section-memories" class="memories-section reveal-block" aria-labelledby="memories-heading">
+        <div class="section-heading">
+          <span class="section-kicker">Bingkai Kenangan</span>
+          <h3 id="memories-heading">Potret Cerita &amp; Momen Hangat</h3>
+          <p class="section-desc">Klik setiap polaroid untuk mengganti dengan foto pilihanmu sendiri.</p>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid">
+          <figure class="polaroid tilt-left" data-slot="0">
+            <span class="tape" aria-hidden="true"></span>
+            <button class="polaroid-frame" type="button" aria-label="Ganti foto kenangan pertama">
+              <img class="polaroid-photo" alt="Foto kenangan 1" hidden>
+              <div class="polaroid-art art-sunset">
+                <svg viewBox="0 0 240 190" fill="none" aria-hidden="true">
+                  <rect width="240" height="190" fill="url(#gSunset)"/>
+                  <circle cx="120" cy="108" r="44" fill="#FFF7ED" opacity="0.9"/>
+                  <circle cx="120" cy="108" r="58" fill="#FDBA74" opacity="0.35"/>
+                  <path d="M0 132Q60 112 120 128T240 120V190H0Z" fill="#EA580C" opacity="0.72"/>
+                  <path d="M0 152Q80 136 160 150T240 144V190H0Z" fill="#9A3412" opacity="0.88"/>
+                  <defs>
+                    <linearGradient id="gSunset" x1="0" y1="0" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FB923C"/>
+                      <stop offset="0.55" stop-color="#FDBA74"/>
+                      <stop offset="1" stop-color="#FED7AA"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <span class="photo-hint">Ganti Foto</span>
+            </button>
+            <figcaption>
+              <span class="polaroid-caption" id="cap-0">Senja yang selalu terasa hangat</span>
+              <span class="polaroid-tag">Kenangan 01</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-center" data-slot="1">
+            <span class="tape" aria-hidden="true"></span>
+            <button class="polaroid-frame" type="button" aria-label="Ganti foto kenangan kedua">
+              <img class="polaroid-photo" alt="Foto kenangan 2" hidden>
+              <div class="polaroid-art art-citrus">
+                <svg viewBox="0 0 240 190" fill="none" aria-hidden="true">
+                  <rect width="240" height="190" fill="#FFF3E0"/>
+                  <circle cx="120" cy="96" r="56" fill="#F97316"/>
+                  <circle cx="120" cy="96" r="48" fill="#FFF7ED"/>
+                  <circle cx="120" cy="96" r="42" fill="#FB923C"/>
+                  <g stroke="#FFF7ED" stroke-width="4" stroke-linecap="round">
+                    <line x1="120" y1="50" x2="120" y2="142"/>
+                    <line x1="74" y1="96" x2="166" y2="96"/>
+                    <line x1="87" y1="63" x2="153" y2="129"/>
+                    <line x1="153" y1="63" x2="87" y2="129"/>
+                  </g>
+                  <circle cx="120" cy="96" r="8" fill="#FFF7ED"/>
+                  <circle cx="52" cy="48" r="10" fill="#FDBA74" opacity="0.6"/>
+                  <circle cx="192" cy="142" r="14" fill="#FDBA74" opacity="0.5"/>
+                </svg>
+              </div>
+              <span class="photo-hint">Ganti Foto</span>
+            </button>
+            <figcaption>
+              <span class="polaroid-caption" id="cap-1">Tawa sederhana yang paling dirindukan</span>
+              <span class="polaroid-tag">Kenangan 02</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-right" data-slot="2">
+            <span class="tape" aria-hidden="true"></span>
+            <button class="polaroid-frame" type="button" aria-label="Ganti foto kenangan ketiga">
+              <img class="polaroid-photo" alt="Foto kenangan 3" hidden>
+              <div class="polaroid-art art-lantern">
+                <svg viewBox="0 0 240 190" fill="none" aria-hidden="true">
+                  <rect width="240" height="190" fill="url(#gNight)"/>
+                  <circle cx="46" cy="42" r="2.2" fill="#FFF7ED" opacity="0.8"/>
+                  <circle cx="194" cy="36" r="2.5" fill="#FDBA74" opacity="0.8"/>
+                  <circle cx="170" cy="86" r="1.8" fill="#FFF7ED" opacity="0.6"/>
+                  <circle cx="72" cy="108" r="1.6" fill="#FFF7ED" opacity="0.65"/>
+                  <circle cx="120" cy="90" r="52" fill="#FB923C" opacity="0.22"/>
+                  <path d="M98 62C98 52 142 52 142 62L134 118H106L98 62Z" fill="#FDBA74"/>
+                  <path d="M104 66H136L131 114H109L104 66Z" fill="#FFF7ED" opacity="0.78"/>
+                  <rect x="108" y="116" width="24" height="5" rx="2" fill="#C2410C"/>
+                  <circle cx="120" cy="108" r="7" fill="#F97316"/>
+                  <defs>
+                    <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#7C2D12"/>
+                      <stop offset="1" stop-color="#EA580C"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <span class="photo-hint">Ganti Foto</span>
+            </button>
+            <figcaption>
+              <span class="polaroid-caption" id="cap-2">Langkah baru menuju langit yang cerah</span>
+              <span class="polaroid-tag">Kenangan 03</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <input id="photo-picker" type="file" accept="image/*" hidden>
+      </section>
+
+      <!-- 4. OPEN-WHEN MINI ENVELOPES -->
+      <section id="section-open-when" class="open-when-section reveal-block" aria-labelledby="open-when-heading">
+        <div class="section-heading">
+          <span class="section-kicker">Amplop Kecil Untuk Nanti</span>
+          <h3 id="open-when-heading">Buka Saat Kamu Membutuhkannya</h3>
+          <p class="section-desc">Tiga catatan rahasia kecil yang bisa kamu buka kapan pun hatimu ingin ditemani.</p>
+        </div>
+
+        <div class="mini-envelopes-grid">
+          <button class="mini-env-card" type="button" data-note="0">
+            <span class="mini-env-flap" aria-hidden="true"></span>
+            <span class="mini-env-seal" aria-hidden="true">1</span>
+            <span class="mini-env-label">Buka saat kamu</span>
+            <strong class="mini-env-title">Sedang Merasa Lelah</strong>
+            <span class="mini-env-cta">Klik untuk membuka</span>
+          </button>
+
+          <button class="mini-env-card" type="button" data-note="1">
+            <span class="mini-env-flap" aria-hidden="true"></span>
+            <span class="mini-env-seal" aria-hidden="true">2</span>
+            <span class="mini-env-label">Buka saat kamu</span>
+            <strong class="mini-env-title">Butuh Alasan Tersenyum</strong>
+            <span class="mini-env-cta">Klik untuk membuka</span>
+          </button>
+
+          <button class="mini-env-card" type="button" data-note="2">
+            <span class="mini-env-flap" aria-hidden="true"></span>
+            <span class="mini-env-seal" aria-hidden="true">3</span>
+            <span class="mini-env-label">Buka saat kamu</span>
+            <strong class="mini-env-title">Ragu Pada Dirimu</strong>
+            <span class="mini-env-cta">Klik untuk membuka</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. INTERACTIVE BIRTHDAY VOUCHERS -->
+      <section id="section-vouchers" class="vouchers-section reveal-block" aria-labelledby="vouchers-heading">
+        <div class="section-heading">
+          <span class="section-kicker">Hadiah Kecil</span>
+          <h3 id="vouchers-heading">Kupon Kebahagiaan Ulang Tahun</h3>
+          <p class="section-desc">Klik tiket di bawah untuk mengklaim hadiahmu — berlaku kapan saja!</p>
+        </div>
+
+        <div class="vouchers-grid">
+          <button class="voucher-ticket" type="button" data-voucher="0" aria-pressed="false">
+            <span class="ticket-notch notch-left" aria-hidden="true"></span>
+            <span class="ticket-notch notch-right" aria-hidden="true"></span>
+            <span class="ticket-side">
+              <strong>01</strong>
+              <span>VOUCHER</span>
+            </span>
+            <span class="ticket-body">
+              <strong class="ticket-title" id="voucher-title-0">Traktiran Kopi / Makan Favorit</strong>
+              <span class="ticket-desc" id="voucher-desc-0">Bebas pilih tempat dan menu kesukaanmu, tanpa batas revisi.</span>
+              <span class="ticket-stamp" aria-hidden="true">DIKLAIM</span>
+            </span>
+          </button>
+
+          <button class="voucher-ticket" type="button" data-voucher="1" aria-pressed="false">
+            <span class="ticket-notch notch-left" aria-hidden="true"></span>
+            <span class="ticket-notch notch-right" aria-hidden="true"></span>
+            <span class="ticket-side">
+              <strong>02</strong>
+              <span>VOUCHER</span>
+            </span>
+            <span class="ticket-body">
+              <strong class="ticket-title" id="voucher-title-1">Satu Hari Sesuai Pilihanmu</strong>
+              <span class="ticket-desc" id="voucher-desc-1">Jalan sore, nonton film, atau santai saja — kamu yang tentukan.</span>
+              <span class="ticket-stamp" aria-hidden="true">DIKLAIM</span>
+            </span>
+          </button>
+
+          <button class="voucher-ticket" type="button" data-voucher="2" aria-pressed="false">
+            <span class="ticket-notch notch-left" aria-hidden="true"></span>
+            <span class="ticket-notch notch-right" aria-hidden="true"></span>
+            <span class="ticket-side">
+              <strong>03</strong>
+              <span>VOUCHER</span>
+            </span>
+            <span class="ticket-body">
+              <strong class="ticket-title" id="voucher-title-2">Pendengar Setia Tanpa Batas</strong>
+              <span class="ticket-desc" id="voucher-desc-2">Kapan pun ingin bercerita panjang atau sekadar diam ditemani.</span>
+              <span class="ticket-stamp" aria-hidden="true">DIKLAIM</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. ENHANCED CAKE & CANDLE WISH -->
+      <section id="section-cake" class="cake-section reveal-block" aria-labelledby="cake-heading">
+        <div class="cake-card">
+          <span class="section-kicker">Momen Tiup Lilin</span>
+          <h3 id="cake-heading">Pejamkan Mata &amp; Buat Permohonan</h3>
+          <p class="cake-instruction" id="cake-instruction">Klik setiap lilin, tekan tombol di bawah, atau coba tiup langsung lewat mikrofon.</p>
+
+          <div class="cake-wrapper">
+            <div class="candle-halo" id="candle-halo" aria-hidden="true"></div>
+
+            <div class="candles-row" role="group" aria-label="Tiga lilin ulang tahun">
+              <button class="candle" type="button" data-candle="0" aria-label="Tiup lilin pertama" aria-pressed="false">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="wax" aria-hidden="true"></span>
+              </button>
+              <button class="candle" type="button" data-candle="1" aria-label="Tiup lilin kedua" aria-pressed="false">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="wax wax-tall" aria-hidden="true"></span>
+              </button>
+              <button class="candle" type="button" data-candle="2" aria-label="Tiup lilin ketiga" aria-pressed="false">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="wax" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Layered Orange Citrus Cake -->
+            <div class="cake" aria-hidden="true">
+              <div class="orange-slice"></div>
+              <div class="cake-tier-top">
+                <div class="icing-drip"></div>
+                <span class="sprinkle sp-1"></span>
+                <span class="sprinkle sp-2"></span>
+                <span class="sprinkle sp-3"></span>
+                <span class="sprinkle sp-4"></span>
+              </div>
+              <div class="cake-tier-bottom">
+                <div class="cake-stripe"></div>
+                <div class="icing-drip icing-drip-lg"></div>
+                <span class="sprinkle sp-5"></span>
+                <span class="sprinkle sp-6"></span>
+                <span class="sprinkle sp-7"></span>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <div class="wish-reveal" id="wish-reveal" hidden aria-live="polite">
+            <p class="wish-reveal-title">Lilin sudah padam!</p>
+            <p class="wish-reveal-text" id="secret-wish-text">Semoga permohonan yang baru saja kamu simpan dalam hati perlahan menemukan jalannya menuju nyata.</p>
+          </div>
+
+          <div class="cake-actions">
+            <button id="btn-blow-all" class="btn btn-primary" type="button">Tiup Semua Lilin</button>
+            <button id="btn-mic-blow" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+              <span id="mic-btn-label">Tiup Pakai Mic</span>
+            </button>
+            <button id="btn-relight" class="btn btn-secondary" type="button" hidden>Nyalakan Lagi</button>
+          </div>
+          <p id="mic-status" class="mic-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- 7. SKY LANTERN WISH FINALE -->
+      <section id="section-lantern" class="lantern-section reveal-block" aria-labelledby="lantern-heading">
+        <div class="lantern-card">
+          <div class="lantern-icon-preview" aria-hidden="true">
+            <svg viewBox="0 0 64 80" fill="none">
+              <ellipse cx="32" cy="36" rx="26" ry="30" fill="#FB923C" opacity="0.24"/>
+              <path d="M18 18C18 10 46 10 46 18L42 54H22L18 18Z" fill="url(#lanBody)"/>
+              <path d="M23 21H41L38 51H26L23 21Z" fill="#FFF7ED" opacity="0.72"/>
+              <rect x="24" y="53" width="16" height="4" rx="2" fill="#9A3412"/>
+              <circle cx="32" cy="48" r="5" fill="#F97316"/>
+              <defs>
+                <linearGradient id="lanBody" x1="32" y1="10" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FED7AA"/>
+                  <stop offset="1" stop-color="#F97316"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <span class="section-kicker">Penutup Istimewa</span>
+          <h3 id="lantern-heading">Lepas Lampion Harapanmu</h3>
+          <p class="lantern-desc">Tuliskan satu harapan terbaik untuk tahun barumu di bawah ini, lalu terbangkan ke langit hangat.</p>
+
+          <form id="lantern-form" class="lantern-form">
+            <input id="lantern-input" type="text" maxlength="90" placeholder="Misal: Semoga selalu sehat, tenang, dan makin bahagia...">
+            <button class="btn btn-primary" type="submit">Terbangkan Lampion</button>
+          </form>
+
+          <p class="lantern-log" id="lantern-log" aria-live="polite">Belum ada lampion yang diterbangkan hari ini.</p>
+          <div id="sky-wishes-list" class="sky-wishes-list"></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Dibuat dengan hangat dan doa terbaik khusus untuk hari ulang tahunmu.</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Mini Envelope Note Modal -->
+  <div id="note-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <div class="note-modal-panel">
+      <button id="btn-close-note" class="modal-close" type="button" aria-label="Tutup catatan kecil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="note-kicker" id="note-modal-kicker">Catatan Kecil</span>
+      <h3 id="note-modal-title">Saat Sedang Merasa Lelah</h3>
+      <p id="note-modal-body"></p>
+      <button id="btn-note-ok" class="btn btn-primary" type="button">Peluk &amp; Simpan</button>
+    </div>
+  </div>
+
+  <!-- Customization Modal -->
+  <div id="custom-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Mode Pembuat (Tersembunyi dari Penerima)</p>
+          <h2 id="modal-title">Sesuaikan Surat Istimewa</h2>
+        </div>
+        <button id="btn-close-modal" class="modal-close" type="button" aria-label="Tutup jendela kustomisasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Kategori personalisasi">
+        <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="letter">Surat Utama</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="extras">Kupon &amp; Caption</button>
+      </div>
+
+      <form id="custom-form" class="modal-form">
+        <div class="tab-panel" data-panel="letter">
+          <div class="form-row">
+            <label class="field">
+              <span>Nama Penerima</span>
+              <input id="input-recipient" type="text" maxlength="60" placeholder="Misal: Nadia">
+            </label>
+            <label class="field">
+              <span>Label / Usia</span>
+              <input id="input-badge" type="text" maxlength="32" placeholder="Misal: Ke-23">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Tanggal Surat</span>
+              <input id="input-date" type="text" maxlength="40" placeholder="Misal: 23 Desember 2026">
+            </label>
+            <label class="field">
+              <span>Nama Pengirim</span>
+              <input id="input-sender" type="text" maxlength="60" placeholder="Misal: Raka">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Isi Surat (pisahkan paragraf dengan baris kosong)</span>
+            <textarea id="input-message" rows="5" maxlength="2000"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Kutipan Sorotan</span>
+            <textarea id="input-quote" rows="2" maxlength="300"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Pesan Rahasia Setelah Lilin Padam</span>
+            <textarea id="input-secret" rows="2" maxlength="300"></textarea>
+          </label>
+        </div>
+
+        <div class="tab-panel" data-panel="extras" hidden>
+          <p class="tab-hint">Ubah keterangan 3 foto polaroid dan 3 kupon kebahagiaan sesuai keinginanmu.</p>
+          <div class="form-row">
+            <label class="field">
+              <span>Caption Polaroid 1</span>
+              <input id="input-cap-0" type="text" maxlength="60">
+            </label>
+            <label class="field">
+              <span>Caption Polaroid 2</span>
+              <input id="input-cap-1" type="text" maxlength="60">
+            </label>
+          </div>
+          <label class="field">
+            <span>Caption Polaroid 3</span>
+            <input id="input-cap-2" type="text" maxlength="60">
+          </label>
+
+          <label class="field">
+            <span>Judul Kupon 1</span>
+            <input id="input-v-0" type="text" maxlength="60">
+          </label>
+          <label class="field">
+            <span>Judul Kupon 2</span>
+            <input id="input-v-1" type="text" maxlength="60">
+          </label>
+          <label class="field">
+            <span>Judul Kupon 3</span>
+            <input id="input-v-2" type="text" maxlength="60">
+          </label>
+        </div>
+
+        <div class="modal-status" id="modal-status" aria-live="polite"></div>
+
+        <div class="modal-actions">
+          <div class="modal-actions-left">
+            <button id="btn-reset-hearts" class="btn btn-ghost" type="button">Reset Tanda Hangat</button>
+            <button id="btn-reset-default" class="btn btn-ghost" type="button">Reset Default</button>
+            <button id="btn-preview-recipient" class="btn btn-ghost" type="button">Lihat sbg Penerima</button>
+          </div>
+          <div class="modal-actions-right">
+            <button id="btn-copy-link" class="btn btn-secondary" type="button">Salin Link Penerima</button>
+            <button class="btn btn-primary" type="submit">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
